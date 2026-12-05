@@ -182,5 +182,3 @@ Some features are planned for future development.
 
 - **GitHub Repository**: https://github.com/touhid552/Shebora
 - **Live Application**: https://shebora.onrender.com/
-
-Shebora is an individual academic project developed as part of the MSc in Software Engineering program.
