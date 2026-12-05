@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { api } from '../../services/api.js';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { ShieldCheck, Users, FileText } from 'lucide-react';
+import AdminAnalytics from './AdminAnalytics.jsx';
 
 export default function AdminDashboard() {
   const { user, isAdmin } = useAuth();
@@ -13,6 +14,9 @@ export default function AdminDashboard() {
   const [complaints, setComplaints] = useState([]);
   const [auditLogs, setAuditLogs] = useState([]);
   const [users, setUsers] = useState([]);
+  const [analytics, setAnalytics] = useState(null);
+  const [analyticsLoading, setAnalyticsLoading] = useState(false);
+  const [analyticsError, setAnalyticsError] = useState('');
   const [loading, setLoading] = useState(true);
   const [feedbackMsg, setFeedbackMsg] = useState('');
 
@@ -28,6 +32,24 @@ export default function AdminDashboard() {
   useEffect(() => {
     loadAllAdminData();
   }, [activeTab]);
+
+  useEffect(() => {
+    if (activeTab === 'analytics') loadAnalytics();
+  }, [activeTab]);
+
+  async function loadAnalytics() {
+    setAnalyticsLoading(true);
+    setAnalyticsError('');
+    try {
+      const response = await api.getAdminAnalytics();
+      setAnalytics(response?.data || null);
+      if (!response?.data) setAnalyticsError('Analytics data could not be loaded.');
+    } catch (err) {
+      setAnalyticsError(err.message || 'Failed to load analytics.');
+    } finally {
+      setAnalyticsLoading(false);
+    }
+  }
 
   useEffect(() => {
     const refreshTimer = setInterval(async () => {
@@ -179,6 +201,7 @@ export default function AdminDashboard() {
           { id: 'bookings', label: `All Bookings (${bookings.length})` },
           { id: 'complaints', label: `Customer Complaints (${complaints.length})` },
           { id: 'users', label: `User Directory (${users.length})` },
+          { id: 'analytics', label: 'Analytics' },
           { id: 'audit_logs', label: 'Audit Trail' }
         ].map(tab => (
           <button
@@ -195,6 +218,8 @@ export default function AdminDashboard() {
           </button>
         ))}
       </div>
+
+      {activeTab === 'analytics' && <AdminAnalytics data={analytics} loading={analyticsLoading} error={analyticsError} onRetry={loadAnalytics} />}
 
       {/* Tab Content: Providers and Approvals */}
       {activeTab === 'overview' && (

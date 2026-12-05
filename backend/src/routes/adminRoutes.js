@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import {
   getAdminStats,
+  getAdminAnalytics,
   getAllProviders,
   updateProviderApproval,
   getAllUsers,
@@ -18,6 +19,7 @@ const router = Router();
 router.use(verifyAuth, requireRole(['admin']));
 
 router.get('/stats', getAdminStats);
+router.get('/analytics', getAdminAnalytics);
 router.get('/providers', getAllProviders);
 router.patch('/providers/:id/approval', updateProviderApproval);
 router.get('/users', getAllUsers);

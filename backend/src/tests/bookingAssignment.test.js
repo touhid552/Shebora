@@ -196,6 +196,12 @@ test('unassigned AC bookings are broadcast safely and accepted by one eligible t
     assert.equal(adminView.status, 'accepted');
     assert.equal(adminView.providerName, primaryProvider.name);
 
+    const customerAnalytics = await apiRequest('/api/admin/analytics', { token: customerToken });
+    assert.equal(customerAnalytics.status, 403, 'non-admin accounts cannot access analytics');
+    const adminAnalytics = await apiRequest('/api/admin/analytics', { token: adminToken });
+    assert.equal(adminAnalytics.status, 200);
+    assert.equal(adminAnalytics.data.data.bookingsPerDay.length, 14);
+
     // Race two eligible providers for a second broadcast booking.
     primaryProvider.isAvailable = false;
     secondEligible.provider.isAvailable = false;

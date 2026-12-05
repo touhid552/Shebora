@@ -85,6 +85,7 @@ export const api = {
 
   // Admin
   getAdminStats: () => request('/admin/stats'),
+  getAdminAnalytics: () => request('/admin/analytics'),
   getAllProviders: (status) => request(`/admin/providers${status ? `?status=${status}` : ''}`),
   updateProviderApproval: (id, status, adminNotes) =>
     request(`/admin/providers/${id}/approval`, {

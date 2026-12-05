@@ -1,5 +1,21 @@
 // Admin Controller - Secure Management, Provider Approvals, Complaints, Analytics
 import { dbStore } from '../config/db.js';
+import { aggregateAdminAnalytics } from '../services/analyticsService.js';
+
+export function getAdminAnalytics(req, res) {
+  try {
+    const data = aggregateAdminAnalytics({
+      bookings: dbStore.getBookings(),
+      providers: dbStore.getProviders(),
+      complaints: dbStore.getComplaints(),
+      getServiceById: id => dbStore.getServiceById(id)
+    });
+    return res.status(200).json({ success: true, data });
+  } catch (error) {
+    console.error('Error computing admin analytics:', error);
+    return res.status(500).json({ success: false, message: 'Failed to retrieve admin analytics.' });
+  }
+}
 
 export function getAdminStats(req, res) {
   try {

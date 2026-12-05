@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "start": "node server.js",
-    "test": "node --test backend/src/tests/logic.test.js backend/src/tests/bookingAssignment.test.js",
+    "test": "node --test backend/src/tests/logic.test.js backend/src/tests/bookingAssignment.test.js backend/src/tests/analytics.test.js",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit"
   },
@@ -25,6 +25,7 @@
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
     "react-router-dom": "^7.18.4",
+    "recharts": "^3.11.3",
     "vite": "^8.3.0"
   },
   "devDependencies": {
